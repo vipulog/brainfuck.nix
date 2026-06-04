@@ -1,0 +1,3 @@
+{
+  parse = import ./parse.nix;
+}
