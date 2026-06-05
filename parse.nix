@@ -144,10 +144,7 @@
     then onJumpBckCmd
     else if cmd == ","
     then onInputCmd
-    else
-      builtins.throw ''
-        invalid symbol ${cmd} at position ${toString state.ip}
-      '';
+    else state;
 
   walk = state:
     if state.ip >= builtins.stringLength program
