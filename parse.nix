@@ -1,17 +1,29 @@
 {
   program,
-  inputs ? [],
+  input ? "",
 }: let
   ascii = import ./ascii.nix;
   jumps = import ./jumptable.nix program;
+
+  stringToChars = s: let
+    l = builtins.stringLength s;
+  in
+    builtins.genList (p: builtins.substring p 1 s) l;
 
   state = {
     tape = [0];
     dp = 0;
     ip = 0;
-    inherit inputs;
+    inputs = stringToChars input;
     output = "";
   };
+
+  invertedAsciiList = builtins.map (key: {
+    name = ascii.${key};
+    value = builtins.fromJSON key;
+  }) (builtins.attrNames ascii);
+
+  asciiReverse = builtins.listToAttrs invertedAsciiList;
 
   wrap = x:
     if x < 0
@@ -96,7 +108,25 @@
     in
       state // updates;
 
-    onInputCmd = builtins.throw "symbol ',' not implemented";
+    onInputCmd = let
+      hasInput = state.inputs != [];
+
+      inputVal =
+        if hasInput
+        then asciiReverse.${toString (builtins.head state.inputs)}
+        else 0;
+
+      remaining =
+        if hasInput
+        then builtins.tail state.inputs
+        else [];
+
+      updates = {
+        tape = updateTape inputVal;
+        inputs = remaining;
+      };
+    in
+      state // updates;
   in
     if cmd == "+"
     then onIncrementCmd
