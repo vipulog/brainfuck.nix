@@ -1,3 +1,3 @@
 {
-  parse = import ./parse.nix;
+  run = import ./run.nix;
 }

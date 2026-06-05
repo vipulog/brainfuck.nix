@@ -7,8 +7,8 @@ It implements a complete Brainfuck execution environment, including tape-pointer
 ## File Structure
 
 - [flake.nix](./flake.nix): The entry point exposing the library.
-- [lib.nix](./lib.nix): Defines the top-level API (`lib.parse`).
-- [parse.nix](./parse.nix): The core interpreter/evaluation engine.
+- [lib.nix](./lib.nix): Defines the top-level API (`lib.run`).
+- [run.nix](./run.nix): The core interpreter/evaluation engine.
 - [jumptable.nix](./jumptable.nix): Pre-computes jump targets for matching brackets to handle loop jumps.
 - [ascii.nix](./ascii.nix): Utility for mapping between characters and their ASCII byte integer representation.
 
@@ -22,7 +22,7 @@ You can evaluate Brainfuck programs directly using `nix eval`.
 
 **Example (Hello World):**
 ```bash
-nix eval github:vipulog/brainfuck.nix#lib.parse --apply 'f: f {
+nix eval github:vipulog/brainfuck.nix#lib.run --apply 'f: f {
   program = "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++.";
 }'
 ```
@@ -33,7 +33,7 @@ nix eval github:vipulog/brainfuck.nix#lib.parse --apply 'f: f {
 
 **Example with Input (Echo):**
 ```bash
-nix eval github:vipulog/brainfuck.nix#lib.parse --apply 'f: f {
+nix eval github:vipulog/brainfuck.nix#lib.run --apply 'f: f {
   program = ",.,.,.";
   input = "Nix";
 }'
@@ -53,7 +53,7 @@ To use this interpreter in your own Nix projects, add it to your `flake.nix`:
 
   outputs = { self, nixpkgs, brainfuck-nix }: {
     # Run a program during evaluation
-    myMessage = brainfuck-nix.lib.parse {
+    myMessage = brainfuck-nix.lib.run {
       program = "++++++++++[>+++++++>++++++++++>+++>+<<<<-]>++.>+.+++++++..+++.>++.<<+++++++++++++++.>.+++.------.--------.>+.>.";
     };
   };
