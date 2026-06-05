@@ -76,9 +76,7 @@
       state // updates;
 
     onOutputCmd = let
-      updates.output =
-        state.output
-        + (builtins.elemAt ascii currentVal);
+      updates.output = state.output + (ascii.${toString currentVal});
     in
       state // updates;
 
